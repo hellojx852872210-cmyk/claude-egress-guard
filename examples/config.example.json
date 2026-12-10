@@ -1,0 +1,27 @@
+{
+  "official_cli": "~/.local/bin/claude",
+  "python": "/opt/homebrew/bin/python3",
+  "forbidden_local_ports": [7890, 7891, 7897],
+  "instances": [
+    {
+      "name": "primary",
+      "title": "Account 1 · 203.0.113.20",
+      "expected_ip": "203.0.113.20",
+      "timezone": "America/Chicago",
+      "proxy_port": 17902,
+      "relay_port": 17912,
+      "node": {"name": "PRIMARY-UPSTREAM", "type": "http", "server": "proxy.example.net", "port": 443}
+    },
+    {
+      "name": "secondary",
+      "title": "Account 2 · 203.0.113.39",
+      "expected_ip": "203.0.113.39",
+      "timezone": "America/New_York",
+      "proxy_port": 17903,
+      "relay_port": 17913,
+      "node": {"name": "SECONDARY-UPSTREAM", "type": "vless", "server": "203.0.113.39", "port": 443,
+               "sni": "exit2.example.net"},
+      "has_cli_quota": false
+    }
+  ]
+}

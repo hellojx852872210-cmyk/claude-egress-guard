@@ -1,0 +1,10 @@
+# Build output and the patched copy of the official Claude.app (never committed)
+build/
+evidence/
+__pycache__/
+*.pyc
+.DS_Store
+# Your real config and proxy credentials
+config.json
+!testdata/config.json
+proxy.yaml

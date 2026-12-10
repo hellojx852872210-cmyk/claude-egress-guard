@@ -1,0 +1,23 @@
+{
+  "schema": "claude-official-egress-probes/v1",
+  "state": "NOT_ACCEPTED",
+  "rules": {
+    "use_real_account_before_gate_pass": false,
+    "generate_public_dns_or_stun_leaks_for_baseline": false,
+    "fault_inject_shared_proxy_17902": false,
+    "capture_credentials_or_message_payload": false,
+    "missing_evidence_status": "UNVERIFIED"
+  },
+  "probes": [
+    {"id": "ownership", "scope": "managed App, helper, detached descendant, PID reuse, VM", "requires": ["backend_identity_binding", "positive_and_negative_controls"]},
+    {"id": "dns_system", "scope": "system resolver delegated DNS, A and AAAA, empty cache", "requires": ["attributed_flow_or_packet_evidence", "controlled_dns_receiver"]},
+    {"id": "dns_direct", "scope": "UDP/TCP 53, DoT, direct DoH, mDNS", "requires": ["isolated_fixture_network", "boundary_counters", "receiver_observation"]},
+    {"id": "webrtc", "scope": "main and child WebContents, STUN and TURN TCP/UDP/TLS", "requires": ["effective_policy", "actual_ice_candidates", "attributed_packets"]},
+    {"id": "ipv6", "scope": "direct IPv6 and alternate interfaces", "requires": ["isolated_fixture_network", "boundary_counters"]},
+    {"id": "alternate_loopback", "scope": "unapproved local proxy listeners", "requires": ["listener_identity", "negative_control"]},
+    {"id": "cowork", "scope": "host tools and workspace_bash VM independently", "requires": ["actual_runtime_path", "vm_dns_and_flow_evidence"]},
+    {"id": "authentication", "scope": "in-App login, browser fallback and claude URL callback", "requires": ["isolated_browser_identity", "actual_callback_recipient"]},
+    {"id": "fail_closed", "scope": "cold start, backend/controller/relay death, disconnect and sleep", "requires": ["private_fault_fixture", "first_packet_timeline", "receiver_observation"]},
+    {"id": "coexistence", "scope": "Other Claude clients, official CLI, shared proxy and unrelated VM", "requires": ["unchanged_configuration", "unrelated_process_survival"]}
+  ]
+}

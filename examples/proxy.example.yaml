@@ -1,0 +1,21 @@
+{
+  "mixed-port": 17902,
+  "bind-address": "127.0.0.1",
+  "allow-lan": false,
+  "mode": "rule",
+  "ipv6": false,
+  "log-level": "warning",
+  "proxies": [
+    {
+      "name": "PRIMARY-UPSTREAM",
+      "type": "http",
+      "server": "proxy.example.net",
+      "port": 443,
+      "username": "CHANGE_ME",
+      "password": "CHANGE_ME",
+      "tls": true,
+      "skip-cert-verify": false
+    }
+  ],
+  "rules": ["MATCH,PRIMARY-UPSTREAM"]
+}

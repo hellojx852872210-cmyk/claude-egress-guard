@@ -1,0 +1,30 @@
+{
+  "instances": [
+    {
+      "name": "primary",
+      "title": "账号1 · 203.0.113.20",
+      "expected_ip": "203.0.113.20",
+      "timezone": "America/Chicago",
+      "proxy_port": 17902,
+      "relay_port": 17912,
+      "launchd_label": "local.claude-egress-guard.proxy.primary",
+      "keychain_service": "local.claude-egress-guard.claudeguarded.isolated-keychain",
+      "node": {"name": "PRIMARY-UPSTREAM", "type": "http", "server": "198.51.100.31", "port": 24444},
+      "pinned_account_uuid": "00000000-0000-4000-8000-000000000020",
+      "pinned_email": "primary@example.com"
+    },
+    {
+      "name": "secondary",
+      "title": "secondary · 203.0.113.39",
+      "expected_ip": "203.0.113.39",
+      "timezone": "America/Chicago",
+      "proxy_port": 17903,
+      "relay_port": 17913,
+      "launchd_label": "local.claude-egress-guard.proxy.secondary",
+      "keychain_service": "local.claude-egress-guard.claudeguarded.secondary.isolated-keychain",
+      "node": {"name": "SECONDARY-UPSTREAM", "type": "vless", "server": "198.51.100.31", "port": 24445, "sni": "203.0.113.39"},
+      "has_cli_quota": false
+    }
+  ],
+  "forbidden_local_ports": [7898, 7899, 7901, 58412, 58413]
+}
